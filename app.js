@@ -289,11 +289,14 @@ function render() {
   } else if (shown.length === 0) {
     html = '<div class="empty"><b>No jobs match</b>Clear a filter to see more.</div>';
   } else {
-    html += '<h2>Needs attention <span class="count">' + attention.length + "</span></h2>";
+    // While a counter is tapped, hide this section if it has nothing to show.
+    if (attention.length > 0 || activeCard === "") {
+      html += '<h2>Needs attention <span class="count">' + attention.length + "</span></h2>";
+    }
 
-    if (attention.length === 0) {
+    if (attention.length === 0 && activeCard === "") {
       html += '<div class="empty good"><b>Nothing late or blocked</b>You are clear.</div>';
-    } else {
+    } else if (attention.length > 0) {
       const limit = mode === "overload" ? 5 : 20;
       const tooMany = attention.length > limit && !showAllAttention && activeCard === "";
       html += makeList(tooMany ? attention.slice(0, limit) : attention);
