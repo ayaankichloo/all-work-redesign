@@ -289,7 +289,7 @@ function render() {
     if (attention.length === 0) {
       html += '<div class="empty good"><b>Nothing late or blocked</b>You are clear.</div>';
     } else {
-      const limit = 10;
+      const limit = 20;
       const tooMany = attention.length > limit && !showAllAttention;
       html += makeList(tooMany ? attention.slice(0, limit) : attention);
       if (tooMany) {
