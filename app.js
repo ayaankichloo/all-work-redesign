@@ -66,7 +66,7 @@ function isLate(item) {
   return !isDone(item) && daysUntilDue(item) < 0;
 }
 function isDueSoon(item) {
-  return !isDone(item) && !isLate(item) && daysUntilDue(item) <= 3;
+  return !isDone(item) && !isLate(item) && daysUntilDue(item) <= 1;
 }
 
 // ---------- 4. Loading the data ----------
@@ -205,16 +205,16 @@ function makeRow(item) {
 
   return (
     '<li class="' + rowClass + '">' +
-      '<div class="flag">' + tags + "</div>" +
-      "<div>" +
-        '<div class="title">' + escapeHtml(item.title) + "</div>" +
-        '<div class="meta"><span>' + escapeHtml(item.id) + "</span>" +
-        "<span>" + escapeHtml(item.client) + " / " + escapeHtml(item.brand) + "</span>" +
-        "<span>" + escapeHtml(item.type) + "</span></div>" +
-      "</div>" +
-      '<div class="side"><span>' + STATUS_NAMES[item.status] + "</span>" +
-        '<span class="pri-' + item.priority + '">' + PRIORITY_NAMES[item.priority] + "</span>" +
-        owners + "<span>" + formatDate(item.due) + "</span></div>" +
+    '<div class="flag">' + tags + "</div>" +
+    "<div>" +
+    '<div class="title">' + escapeHtml(item.title) + "</div>" +
+    '<div class="meta"><span>' + escapeHtml(item.id) + "</span>" +
+    "<span>" + escapeHtml(item.client) + " / " + escapeHtml(item.brand) + "</span>" +
+    "<span>" + escapeHtml(item.type) + "</span></div>" +
+    "</div>" +
+    '<div class="side"><span>' + STATUS_NAMES[item.status] + "</span>" +
+    '<span class="pri-' + item.priority + '">' + PRIORITY_NAMES[item.priority] + "</span>" +
+    owners + "<span>" + formatDate(item.due) + "</span></div>" +
     "</li>"
   );
 }
