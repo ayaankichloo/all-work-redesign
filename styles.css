@@ -242,6 +242,11 @@ input {
   color: var(--block)
 }
 
+.tag.urgent {
+  background: var(--late);
+  color: var(--bg);
+}
+
 .tag.soon {
   background: var(--soon-bg);
   color: var(--soon)
@@ -277,11 +282,6 @@ input {
 .own {
   font-weight: 600;
   letter-spacing: .02em
-}
-
-.pri-urgent {
-  color: var(--late);
-  font-weight: 700
 }
 
 .pri-high {

@@ -192,6 +192,9 @@ function makeRow(item) {
     rowClass += " blocked";
     tags += '<span class="tag blocked">Blocked</span>';
   }
+  if (isUrgent(item)) {
+    tags += '<span class = "tag urgent">Urgent</span>'
+  }
   if (isDueSoon(item)) {
     tags += '<span class="tag soon">' + (left === 0 ? "Due today" : "Due in " + left + "d") + "</span>";
   }
