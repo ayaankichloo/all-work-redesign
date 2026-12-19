@@ -249,7 +249,7 @@ function render() {
   const cardInfo = [
     { key: "late", label: "Late" },
     { key: "blocked", label: "Blocked" },
-    { key: "soon", label: "Due in 3 days" },
+    { key: "soon", label: "Due today or tomorrow" },
   ];
   let cardsHtml = "";
   for (let i = 0; i < cardInfo.length; i++) {
