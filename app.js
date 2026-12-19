@@ -21,6 +21,7 @@ let mode = "normal";     // "normal", "empty" or "overload"
 let activeCard = "";     // "", "late", "blocked" or "soon"
 let showDone = false;
 let showAllAttention = false;
+let showAllSoon = false;
 let filters = { search: "", client: "", owner: "", priority: "" };
 
 // ---------- 2. Small helper functions ----------
@@ -101,6 +102,7 @@ async function loadData() {
 function setMode(newMode) {
   mode = newMode;
   showAllAttention = false;
+  showAllSoon = false;
 
   if (mode === "empty") {
     items = [];
@@ -193,7 +195,7 @@ function makeRow(item) {
     tags += '<span class="tag blocked">Blocked</span>';
   }
   if (isUrgent(item)) {
-    tags += '<span class = "tag urgent">Urgent</span>'
+    tags += '<span class="tag urgent">Urgent</span>';
   }
   if (isDueSoon(item)) {
     tags += '<span class="tag soon">' + (left === 0 ? "Due today" : "Due in " + left + "d") + "</span>";
@@ -211,16 +213,16 @@ function makeRow(item) {
 
   return (
     '<li class="' + rowClass + '">' +
-    '<div class="flag">' + tags + "</div>" +
-    "<div>" +
-    '<div class="title">' + escapeHtml(item.title) + "</div>" +
-    '<div class="meta"><span>' + escapeHtml(item.id) + "</span>" +
-    "<span>" + escapeHtml(item.client) + " / " + escapeHtml(item.brand) + "</span>" +
-    "<span>" + escapeHtml(item.type) + "</span></div>" +
-    "</div>" +
-    '<div class="side"><span>' + STATUS_NAMES[item.status] + "</span>" +
-    '<span class="pri-' + item.priority + '">' + PRIORITY_NAMES[item.priority] + "</span>" +
-    owners + "<span>" + formatDate(item.due) + "</span></div>" +
+      '<div class="flag">' + tags + "</div>" +
+      "<div>" +
+        '<div class="title">' + escapeHtml(item.title) + "</div>" +
+        '<div class="meta"><span>' + escapeHtml(item.id) + "</span>" +
+        "<span>" + escapeHtml(item.client) + " / " + escapeHtml(item.brand) + "</span>" +
+        "<span>" + escapeHtml(item.type) + "</span></div>" +
+      "</div>" +
+      '<div class="side"><span>' + STATUS_NAMES[item.status] + "</span>" +
+        '<span class="pri-' + item.priority + '">' + PRIORITY_NAMES[item.priority] + "</span>" +
+        owners + "<span>" + formatDate(item.due) + "</span></div>" +
     "</li>"
   );
 }
@@ -274,7 +276,7 @@ function render() {
     .sort(compareAttention);
   const soon = openJobs
     .filter(function (item) { return isDueSoon(item) && !isBlocked(item) && !isUrgent(item); })
-    .sort(compareByDue)
+    .sort(compareByDue);
   const rest = openJobs
     .filter(function (item) { return !isLate(item) && !isBlocked(item) && !isUrgent(item) && !isDueSoon(item); })
     .sort(compareByDue);
@@ -292,17 +294,23 @@ function render() {
     if (attention.length === 0) {
       html += '<div class="empty good"><b>Nothing late or blocked</b>You are clear.</div>';
     } else {
-      const limit = 20;
-      const tooMany = attention.length > limit && !showAllAttention;
+      const limit = mode === "overload" ? 5 : 20;
+      const tooMany = attention.length > limit && !showAllAttention && activeCard === "";
       html += makeList(tooMany ? attention.slice(0, limit) : attention);
       if (tooMany) {
         html += '<button class="ghost more" id="moreAtt">Show all ' + attention.length + "</button>";
       }
     }
+
     if (soon.length > 0) {
-      html += '<h2>Due today or tomorrow <span class="count">' + soon.length + "</span></h2>"
-      html += makeList(soon)
-    } 
+      html += '<h2>Due today or tomorrow <span class="count">' + soon.length + "</span></h2>";
+      const soonLimit = mode === "overload" ? 5 : 20;
+      const soonTooMany = soon.length > soonLimit && !showAllSoon && activeCard === "";
+      html += makeList(soonTooMany ? soon.slice(0, soonLimit) : soon);
+      if (soonTooMany) {
+        html += '<button class="ghost more" id="moreSoon">Show all ' + soon.length + "</button>";
+      }
+    }
 
     if (rest.length > 0) {
       html += '<h2>Everything else <span class="count">' + rest.length + "</span></h2>";
@@ -374,6 +382,9 @@ document.addEventListener("click", function (event) {
     render();
   } else if (button.id === "moreAtt") {
     showAllAttention = true;
+    render();
+  } else if (button.id === "moreSoon") {
+    showAllSoon = true;
     render();
   } else if (button.id === "clear") {
     clearFilters();
