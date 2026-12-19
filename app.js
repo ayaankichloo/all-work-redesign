@@ -272,8 +272,11 @@ function render() {
   const attention = openJobs
     .filter(function (item) { return isLate(item) || isBlocked(item) || isUrgent(item); })
     .sort(compareAttention);
+  const soon = openJobs
+    .filter(function (item) { return isDueSoon(item) && !isBlocked(item) && !isUrgent(item); })
+    .sort(compareByDue)
   const rest = openJobs
-    .filter(function (item) { return !isLate(item) && !isBlocked(item) || !isUrgent(item); })
+    .filter(function (item) { return !isLate(item) && !isBlocked(item) && !isUrgent(item) && !isDueSoon(item); })
     .sort(compareByDue);
 
   // Step 5: build the HTML.
@@ -296,6 +299,10 @@ function render() {
         html += '<button class="ghost more" id="moreAtt">Show all ' + attention.length + "</button>";
       }
     }
+    if (soon.length > 0) {
+      html += '<h2>Due today or tomorrow <span class="count">' + soon.length + "</span></h2>"
+      html += makeList(soon)
+    } 
 
     if (rest.length > 0) {
       html += '<h2>Everything else <span class="count">' + rest.length + "</span></h2>";
