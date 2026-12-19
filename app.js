@@ -65,6 +65,9 @@ function isBlocked(item) {
 function isLate(item) {
   return !isDone(item) && daysUntilDue(item) < 0;
 }
+function isUrgent(item) {
+  return !isDone(item) && item.priority === "urgent";
+}
 function isDueSoon(item) {
   return !isDone(item) && !isLate(item) && daysUntilDue(item) <= 1;
 }
@@ -264,10 +267,10 @@ function render() {
   const openJobs = shown.filter(function (item) { return !isDone(item); });
   const doneJobs = shown.filter(isDone);
   const attention = openJobs
-    .filter(function (item) { return isLate(item) || isBlocked(item); })
+    .filter(function (item) { return isLate(item) || isBlocked(item) || isUrgent(item); })
     .sort(compareAttention);
   const rest = openJobs
-    .filter(function (item) { return !isLate(item) && !isBlocked(item); })
+    .filter(function (item) { return !isLate(item) && !isBlocked(item) || !isUrgent(item); })
     .sort(compareByDue);
 
   // Step 5: build the HTML.
