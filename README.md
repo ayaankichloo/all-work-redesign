@@ -1,58 +1,38 @@
-# Frontend assignment: "What do I do first?"
+# All work, redesigned
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+Live link: https://all-work-redesign-black.vercel.app/
 
-![The starting screen](docs/starting-screen.png)
+## My 3 questions
+When someone opens this screen at 10 am, they want to know:
+1. What is late?
+2. What is blocked?
+3. What is due today or tomorrow?
 
-All names, clients and brands in this repo are made up.
+Three counters at the top answer these (10 late, 4 blocked, 7 due soon). Tap a counter and the page shows only those jobs. "Late" is counted from the `today` date in the data file, not the real date.
 
-## Your task
+## What I moved, grouped and removed (and why)
+**Moved.** Late, blocked and urgent jobs are at the top under "Needs attention". The most overdue come first, with a colour tag. These are the jobs someone must act on.
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+**Grouped.** Jobs due today or tomorrow have their own section. All other jobs are grouped by client, because the studio talks about its work client by client. Each group shows how many jobs it has and the next due date.
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+**Hidden behind a click.** The 9 done jobs. They need no attention, but "Show done" brings them back.
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+**Removed.** The old sidebar, because none of its links went anywhere. The repeated client, brand and type columns are now one short line per job. No information is lost. Every row still shows ID, client, brand, type, status, priority, owners and due date.
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+## Changes I made after testing
+- **Due soon is 1 day, not 3.** Three days flagged 15 of 50 jobs. One day flags 7.
+- **Urgent is a tag, not a fourth question.** Late, blocked and due soon describe where a job stands. Urgent is a label the studio gives it. Urgent jobs get a red tag and appear in "Needs attention".
+- **Blocked jobs were hidden.** Late jobs filled the first rows, so blocked and urgent jobs sat behind "Show all". I raised the limit.
+- **Empty sections.** When a counter is tapped, sections with nothing in them are now hidden.
 
-**Time:** about 5 hours in total. Take up to 5 days.
+## The three states
+- **Empty:** a clear "No work yet" message.
+- **5x data:** counters stay on top. Each top section shows 5 rows with a "Show all" button. Client groups start closed. Tapping a counter shows its full list.
 
-**AI tools are allowed.** Add a short note on how you used them.
+Search and the client, owner and priority filters work on the real data. It works on phone and laptop, in light and dark themes.
 
-## Run it
+## One limit
+With 5x data, blocked jobs that are not late sit behind "Show all", or one tap on the Blocked counter.
 
-No install needed. From this folder:
-
-```bash
-python3 -m http.server 8000
-# or: npx serve .
-```
-
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
-
-## The data
-
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
-
-You may add fields if your design needs them; say which and why.
-
-## How to submit
-
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
-
-## What we look at
-
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+## How I used AI
+I used Claude to explain the brief, write the first code and explain it to me. I chose the 3 questions and the 1-day window. I noticed that urgent jobs had no special treatment, that the due-soon label was out of date, and that the two top sections behaved differently with 5x data. My question about sorting showed that blocked jobs were hidden. I made most of these edits myself, and Claude gave me a finished file for the last round.
